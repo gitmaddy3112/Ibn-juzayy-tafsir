@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tafsir al-Tashil — Ibn Juzayy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1208;
+    --parchment: #f5ede0;
+    --gold: #b8860b;
+    --gold-light: #d4a843;
+    --rust: #8b3a1a;
+    --muted: #6b5a45;
+    --divider: #c8a96a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--parchment);
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(184,134,11,0.07) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(139,58,26,0.06) 0%, transparent 50%);
+    color: var(--ink);
+    font-family: 'EB Garamond', Georgia, serif;
+    min-height: 100vh;
+  }
+
+  header {
+    text-align: center;
+    padding: 3.5rem 2rem 2rem;
+    border-bottom: 1px solid var(--divider);
+    position: relative;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+  }
+
+  .site-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .site-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 0.3rem;
+    direction: rtl;
+  }
+
+  .site-subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.75rem, 2vw, 0.95rem);
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.6rem;
+  }
+
+  .site-desc {
+    font-family: 'EB Garamond', serif;
+    font-size: 1rem;
+    color: var(--muted);
+    font-style: italic;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 1.3rem;
+    margin: 1.5rem 0;
+    opacity: 0.7;
+    letter-spacing: 0.3em;
+  }
+
+  .surah-header {
+    max-width: 720px;
+    margin: 2.5rem auto 0;
+    padding: 0 1.5rem;
+    text-align: center;
+  }
+
+  .surah-name-ar {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    color: var(--rust);
+    direction: rtl;
+    margin-bottom: 0.2rem;
+  }
+
+  .surah-name-en {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .surah-divider {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--divider), transparent);
+    margin: 1.2rem auto;
+  }
+
+  /* INTRO BLOCK */
+  .intro-block {
+    max-width: 720px;
+    margin: 0 auto 2.5rem;
+    padding: 0 1.5rem;
+  }
+
+  .intro-arabic {
+    background: rgba(255,255,255,0.45);
+    border: 1px solid rgba(200,169,106,0.3);
+    border-right: 3px solid var(--gold);
+    border-radius: 2px;
+    padding: 1.4rem 1.6rem 1.4rem 1.2rem;
+    margin-bottom: 1.2rem;
+    direction: rtl;
+    text-align: right;
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+    line-height: 2.2;
+  }
+
+  .intro-translation {
+    font-family: 'EB Garamond', serif;
+    font-size: clamp(1.05rem, 2.5vw, 1.2rem);
+    line-height: 1.85;
+    color: var(--ink);
+    font-style: italic;
+    padding: 0 0.4rem;
+  }
+
+  .intro-translation p + p { margin-top: 0.7rem; }
+
+  .intro-translation em {
+    font-style: normal;
+    color: var(--rust);
+    font-weight: 500;
+  }
+
+  .section-rule {
+    max-width: 720px;
+    margin: 0 auto 2rem;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-rule-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--divider));
+  }
+
+  .section-rule-line.flip {
+    background: linear-gradient(90deg, var(--divider), transparent);
+  }
+
+  .section-rule-text {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 1.5rem 5rem;
+  }
+
+  .faidah {
+    margin-bottom: 3rem;
+    opacity: 0;
+    transform: translateY(18px);
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  .faidah:nth-child(1)  { animation-delay: 0.05s; }
+  .faidah:nth-child(2)  { animation-delay: 0.10s; }
+  .faidah:nth-child(3)  { animation-delay: 0.15s; }
+  .faidah:nth-child(4)  { animation-delay: 0.20s; }
+  .faidah:nth-child(5)  { animation-delay: 0.25s; }
+  .faidah:nth-child(6)  { animation-delay: 0.30s; }
+  .faidah:nth-child(7)  { animation-delay: 0.35s; }
+  .faidah:nth-child(8)  { animation-delay: 0.40s; }
+  .faidah:nth-child(9)  { animation-delay: 0.45s; }
+  .faidah:nth-child(10) { animation-delay: 0.50s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .faidah-number {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .faidah-number::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--divider), transparent);
+  }
+
+  .arabic-block {
+    background: rgba(255,255,255,0.45);
+    border: 1px solid rgba(200,169,106,0.3);
+    border-right: 3px solid var(--gold);
+    border-radius: 2px;
+    padding: 1.4rem 1.6rem 1.4rem 1.2rem;
+    margin-bottom: 1.2rem;
+    direction: rtl;
+    text-align: right;
+  }
+
+  .arabic-text {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+    line-height: 2.2;
+    color: var(--ink);
+  }
+
+  .translation-block {
+    padding: 0 0.4rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .translation-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .translation-text {
+    font-family: 'EB Garamond', serif;
+    font-size: clamp(1.05rem, 2.5vw, 1.2rem);
+    line-height: 1.85;
+    color: var(--ink);
+    font-style: italic;
+  }
+
+  .translation-text p + p { margin-top: 0.7rem; }
+
+  .translation-text em {
+    font-style: normal;
+    color: var(--rust);
+    font-weight: 500;
+  }
+
+  .ayah-ref {
+    font-style: normal;
+    font-size: 0.88em;
+    color: var(--gold);
+    font-family: 'Amiri', serif;
+  }
+
+  .breakdown-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    background: none;
+    border: 1px solid var(--divider);
+    border-radius: 2px;
+    padding: 0.45rem 0.9rem;
+    color: var(--muted);
+    font-family: 'EB Garamond', serif;
+    font-size: 0.92rem;
+    transition: all 0.2s;
+    margin-top: 0.6rem;
+  }
+
+  .breakdown-toggle:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(184,134,11,0.04);
+  }
+
+  .toggle-icon {
+    font-size: 0.7rem;
+    transition: transform 0.3s;
+    display: inline-block;
+  }
+
+  .breakdown-toggle.open .toggle-icon { transform: rotate(180deg); }
+
+  .breakdown-body {
+    display: none;
+    margin-top: 0.9rem;
+    border: 1px solid rgba(200,169,106,0.2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .breakdown-body.open { display: block; }
+
+  .breakdown-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0.55rem 1rem;
+    border-bottom: 1px solid rgba(200,169,106,0.15);
+    transition: background 0.15s;
+  }
+
+  .breakdown-row:last-child { border-bottom: none; }
+  .breakdown-row:hover { background: rgba(184,134,11,0.05); }
+
+  .word-ar {
+    font-family: 'Amiri', serif;
+    font-size: 1.15rem;
+    color: var(--ink);
+    direction: rtl;
+    text-align: right;
+  }
+
+  .word-en {
+    font-family: 'EB Garamond', serif;
+    font-size: 0.97rem;
+    color: var(--muted);
+    text-align: left;
+    padding-left: 1rem;
+  }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--divider);
+    font-family: 'EB Garamond', serif;
+    font-size: 0.88rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  footer span {
+    font-family: 'Amiri', serif;
+    font-style: normal;
+    color: var(--gold);
+    font-size: 1rem;
+  }
+
+  @media (max-width: 500px) {
+    header { padding: 2.5rem 1.2rem 1.5rem; }
+    main { padding: 0 1rem 4rem; }
+    .arabic-block { padding: 1rem 1.1rem 1rem 0.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="site-label">A Working Translation</div>
+  <div class="site-title">التسهيل لعلوم التنزيل</div>
+  <div class="site-subtitle">Al-Tashil li-Ulum al-Tanzil &nbsp;·&nbsp; Ibn Juzayy al-Kalbi</div>
+  <p class="site-desc">A living English translation of a classical Andalusian tafsir, rendered as study progresses.</p>
+</header>
+
+<div class="surah-header">
+  <div class="ornament">✦ &nbsp; ✦ &nbsp; ✦</div>
+  <div class="surah-name-ar">سورة الفاتحة</div>
+  <div class="surah-name-en">Surat al-Fatihah</div>
+  <div class="surah-divider"></div>
+</div>
+
+<!-- INTRO -->
+<div class="intro-block">
+  <div class="intro-arabic">
+    وتسمى سورة الحمد لله، وفاتحة الكتاب، والواقية، والشافية، والسبع المثاني. وفيها عشرون فائدة، سوى ما تقدم في اللغات من تفسير الفاظها، واختلف هل هي مكية او مدنية؟ ولا خلاف ان الفاتحة سبع ايات، الا ان الشافعي يعد البسملة اية منها، والمالكي يسقطها، ويعد انعمت عليهم اية.
+  </div>
+  <p class="intro-translation">
+    This surah is also known as <em>Surat al-Hamd</em>, <em>Fatihah al-Kitab</em>, <em>al-Waqiyah</em> (the Protector), <em>al-Shafiyah</em> (the Healer), and <em>al-Sab al-Mathani</em> (the Seven Oft-Repeated Verses). It contains twenty points of benefit, beyond what has already been discussed in the linguistic commentary on its individual words. There is disagreement among scholars as to whether it is Meccan or Medinan. There is no disagreement, however, that al-Fatihah comprises seven verses — though al-Shafi'i counts the Basmalah as one of them, while the Maliki position excludes it and counts <em>an'amta alayhim</em> as a separate verse.
+  </p>
+</div>
+
+<div class="section-rule">
+  <div class="section-rule-line flip"></div>
+  <div class="section-rule-text">The Twenty Points</div>
+  <div class="section-rule-line"></div>
+</div>
+
+<main>
+
+  <!-- FAIDAH 1 -->
+  <article class="faidah">
+    <div class="faidah-number">The First Point &nbsp;·&nbsp; الفائدة الاولى</div>
+    <div class="arabic-block">
+      <div class="arabic-text">
+        قراءة الفاتحة في الصلاة واجبة عند مالك والشافعي، خلافا لابي حنيفة. وحجتهما؛ قوله ﷺ للذي علمه الصلاة: "اقرا ما تيسر من القران".
+      </div>
+    </div>
+    <div class="translation-block">
+      <div class="translation-label">Translation</div>
+      <div class="translation-text">
+        <p>Reciting al-Fatihah in prayer is <em>obligatory</em> according to both Malik and al-Shafi'i, contrary to the position of Abu Hanifah. Their proof is the hadith in which the Prophet ﷺ instructed the man he was teaching to pray: <em>"Recite whatever is easy for you from the Quran."</em></p>
+        <p>Ibn Juzayy notes this disagreement concisely but without dismissiveness — a hallmark of his approach throughout the tafsir. The majority position here is that no prayer is valid without al-Fatihah, grounded in the hadith that specifies it by name in other narrations. Abu Hanifah's leniency rests on the general phrasing of this particular hadith. The faqih's debate lives inside a single prophetic sentence.</p>
+      </div>
+    </div>
+    <button class="breakdown-toggle" onclick="toggleBreakdown(this)">
+      <span class="toggle-icon">▼</span> Word-by-word
+    </button>
+    <div class="breakdown-body">
+      <div class="breakdown-row"><div class="word-ar">قراءة الفاتحة</div><div class="word-en">reciting al-Fatihah</div></div>
+      <div class="breakdown-row"><div class="word-ar">في الصلاة</div><div class="word-en">in prayer</div></div>
+      <div class="breakdown-row"><div class="word-ar">واجبة</div><div class="word-en">obligatory</div></div>
+      <div class="breakdown-row"><div class="word-ar">عند مالك والشافعي</div><div class="word-en">according to Malik and al-Shafi'i</div></div>
+      <div class="breakdown-row"><div class="word-ar">خلافا لابي حنيفة</div><div class="word-en">contrary to Abu Hanifah</div></div>
+      <div class="breakdown-row"><div class="word-ar">وحجتهما</div><div class="word-en">and their proof / evidence</div></div>
+      <div class="breakdown-row"><div class="word-ar">للذي علمه الصلاة</div><div class="word-en">to the one he taught the prayer</div></div>
+      <div class="breakdown-row"><div class="word-ar">اقرا ما تيسر من القران</div><div class="word-en">recite whatever is easy for you from the Quran</div></div>
+    </div>
+  </article>
+
+  <!-- FAIDAH 2 -->
+  <article class="faidah">
+    <div class="faidah-number">The Second Point &nbsp;·&nbsp; الفائدة الثانية</div>
+    <div class="arabic-block">
+      <div class="arabic-text">
+        اختلف هل اول الفاتحة على اضمار القول تعليما للعباد: اي قولوا: الحمد لله، او هو ابتداء كلام الله، ولا بد من اضمار القول في ايك نعبد وما بعده.
+      </div>
+    </div>
+    <div class="translation-block">
+      <div class="translation-label">Translation</div>
+      <div class="translation-text">
+        <p>There is disagreement as to whether the opening of al-Fatihah involves an <em>implied verb of speech</em> — as though Allah is instructing His servants, meaning: <em>"Say: all praise is for Allah"</em> — or whether it is simply the direct speech of Allah Himself, requiring no such implication. Either way, an implied verb of speech becomes <em>unavoidable</em> from <em>iyyaka na'budu</em> onward, since those words are spoken by the worshipper, not by Allah.</p>
+        <p>This is a subtle but significant question: is the entire surah Allah teaching us a form of words to say, or does it begin as divine speech that transitions into the servant's voice? Ibn Juzayy raises it without forcing a conclusion — the grammar of the Quran holds both possibilities open.</p>
+      </div>
+    </div>
+    <button class="breakdown-toggle" onclick="toggleBreakdown(this)">
+      <span class="toggle-icon">▼</span> Word-by-word
+    </button>
+    <div class="breakdown-body">
+      <div class="breakdown-row"><div class="word-ar">اختلف</div><div class="word-en">there is disagreement</div></div>
+      <div class="breakdown-row"><div class="word-ar">اول الفاتحة</div><div class="word-en">the opening of al-Fatihah</div></div>
+      <div class="breakdown-row"><div class="word-ar">على اضمار القول</div><div class="word-en">involves an implied verb of speech</div></div>
+      <div class="breakdown-row"><div class="word-ar">تعليما للعباد</div><div class="word-en">as instruction to the servants</div></div>
+      <div class="breakdown-row"><div class="word-ar">اي قولوا</div><div class="word-en">meaning: "say"</div></div>
+      <div class="breakdown-row"><div class="word-ar">او هو ابتداء كلام الله</div><div class="word-en">or it is the direct speech of Allah</div></div>
+      <div class="breakdown-row"><div class="word-ar">ولا بد من اضمار القول</div><div class="word-en">and an implied verb of speech is unavoidable</div></div>
+      <div class="breakdown-row"><div class="word-ar">في اياك نعبد وما بعده</div><div class="word-en">from "You alone we worship" onward</div></div>
+    </div>
+  </article>
+
+  <!-- FAIDAH 3 -->
+  <article class="faidah">
+    <div class="faidah-number">The Third Point &nbsp;·&nbsp; الفائدة الثالثة</div>
+    <div class="arabic-block">
+      <div class="arabic-text">
+        الحمد اعم من الشكر؛ لان الشكر لا يكون الا جزاء على نعمة، والحمد يكون جزاء كالشكر، ويكون ثناء ابتداء. كما ان الشكر قد يكون اعم من الحمد، لان الحمد باللسان؛ والشكر باللسان والقلب، والجوارح. فاذا فهمت عموم الحمد: علمت ان قولك: الحمد لله يقتضي الثناء عليه؛ لما هو من الجلال والعظمة والوحدانية والعزة والافضال والعلم والمقدرة والحكمة وغير ذلك من الصفات، ويتضمن معاني اسمائه الحسنى التسعة والتسعين، ويقتضي شكره والثناء عليه بكل نعمة اعطى ورحمة اولى جميع خلقه في الاخرة والاولى، فيا لها من كلمة جمعت ما تضيق عنه المجلدات، واتفق دون عده عقول الخلائق، ويكفيك ان الله جعلها اول كتابه، واخر دعوى اهل الجنة.
+      </div>
+    </div>
+    <div class="translation-block">
+      <div class="translation-label">Translation</div>
+      <div class="translation-text">
+        <p><em>Al-hamd</em> is broader in scope than <em>al-shukr</em> (gratitude), because gratitude can only arise in response to a blessing received — whereas praise can be either a response to blessing, like gratitude, or an unprompted expression of admiration. At the same time, gratitude can in another sense be broader than praise, because praise is expressed only by the tongue, while gratitude is expressed by the tongue, the heart, and the limbs together.</p>
+        <p>Once you grasp the full scope of <em>al-hamd</em>, you understand that your saying <em>al-hamdu lillah</em> carries within it praise of Allah for everything He is: His <em>majesty</em>, His <em>greatness</em>, His <em>oneness</em>, His <em>might</em>, His <em>boundless generosity</em>, His <em>knowledge</em>, His <em>power</em>, His <em>wisdom</em>, and all His other attributes. It encompasses the meanings of all ninety-nine of His beautiful names. And it carries within it gratitude and praise for every blessing He has given and every mercy He has shown to all of His creation — in this world and the next.</p>
+        <p>What a word it is — gathering within it what volumes of books cannot contain, and what the minds of all creation fall short of reckoning. And it is enough for you to know that Allah made it the opening of His Book and the last call of the people of Paradise.</p>
+      </div>
+    </div>
+    <button class="breakdown-toggle" onclick="toggleBreakdown(this)">
+      <span class="toggle-icon">▼</span> Word-by-word
+    </button>
+    <div class="breakdown-body">
+      <div class="breakdown-row"><div class="word-ar">الحمد اعم من الشكر</div><div class="word-en">al-hamd is broader than al-shukr</div></div>
+      <div class="breakdown-row"><div class="word-ar">لا يكون الا جزاء على نعمة</div><div class="word-en">can only arise in response to a blessing</div></div>
+      <div class="breakdown-row"><div class="word-ar">ثناء ابتداء</div><div class="word-en">unprompted / spontaneous praise</div></div>
+      <div class="breakdown-row"><div class="word-ar">الحمد باللسان</div><div class="word-en">praise is by the tongue</div></div>
+      <div class="breakdown-row"><div class="word-ar">الشكر باللسان والقلب والجوارح</div><div class="word-en">gratitude is by the tongue, heart, and limbs</div></div>
+      <div class="breakdown-row"><div class="word-ar">عموم الحمد</div><div class="word-en">the full scope / comprehensiveness of al-hamd</div></div>
+      <div class="breakdown-row"><div class="word-ar">يقتضي الثناء عليه</div><div class="word-en">carries within it praise of Him</div></div>
+      <div class="breakdown-row"><div class="word-ar">الجلال والعظمة والوحدانية</div><div class="word-en">majesty, greatness, and oneness</div></div>
+      <div class="breakdown-row"><div class="word-ar">العزة والافضال والعلم</div><div class="word-en">might, boundless generosity, and knowledge</div></div>
+      <div class="breakdown-row"><div class="word-ar">اسمائه الحسنى التسعة والتسعين</div><div class="word-en">His ninety-nine beautiful names</div></div>
+      <div class="breakdown-row"><div class="word-ar">ما تضيق عنه المجلدات</div><div class="word-en">what volumes of books cannot contain</div></div>
+      <div class="breakdown-row"><div class="word-ar">اول كتابه</div><div class="word-en">the opening of His Book</div></div>
+      <div class="breakdown-
